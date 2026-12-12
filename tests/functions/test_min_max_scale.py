@@ -115,3 +115,14 @@ def test_min_max_scale_constant_column(feature_range, expected):
 
     assert result["a"].tolist() == [expected, expected, expected]
     assert result["a"].notna().all()
+
+
+@pytest.mark.functions
+def test_min_max_scale_constant_selected_column():
+    """Test scaling a selected column containing constant values."""
+    df = pd.DataFrame({"a": [5, 5, 5], "b": [1, 2, 3]})
+
+    result = df.min_max_scale(column_name="a", feature_range=(0, 1))
+
+    assert result["a"].tolist() == [0, 0, 0]
+    assert result["b"].tolist() == [1, 2, 3]
