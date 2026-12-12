@@ -190,4 +190,9 @@ def _apply_min_max(
     old_range = old_max - old_min
     new_range = new_max - new_min
 
+    if isinstance(old_range, pd.Series):
+        old_range = old_range.mask(old_range == 0, 1)
+    elif old_range == 0:
+        old_range = 1
+
     return (df - old_min) * new_range / old_range + new_min
